@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T19:00:00Z",
+  "title": "Design System: Secret Santa",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Santa Red",
+        "canonical": "oklch(61.2% 0.228 29)",
+        "tonalRamp": [
+          "#210000",
+          "#4f0001",
+          "#860003",
+          "#bf0f0f",
+          "#f13b30",
+          "#fe8676",
+          "#fec4bb",
+          "#ffe9e5"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Pine Green",
+        "canonical": "oklch(52.0% 0.120 158)",
+        "tonalRamp": [
+          "#001005",
+          "#012f1a",
+          "#075332",
+          "#20784e",
+          "#419e6d",
+          "#77c196",
+          "#a9e5c0",
+          "#cafddd"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Star Yellow",
+        "canonical": "oklch(86.1% 0.163 87)",
+        "tonalRamp": [
+          "#110a00",
+          "#322400",
+          "#574100",
+          "#7f610a",
+          "#aa830f",
+          "#d2a83a",
+          "#f3d07e",
+          "#ffedc4"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Paper Cream",
+        "canonical": "oklch(97.0% 0.031 85)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2b261c",
+          "#4b4437",
+          "#6d6554",
+          "#928875",
+          "#b5ad9c",
+          "#dbd3c5",
+          "#f4eee2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Cocoa Ink",
+        "canonical": "oklch(20.0% 0.015 48)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2a2523",
+          "#4a4340",
+          "#6d645f",
+          "#918782",
+          "#b5aca7",
+          "#dad2cf",
+          "#f4edea"
+        ]
+      },
+      "tone-pink": {
+        "role": "tertiary",
+        "displayName": "Person tone, pink",
+        "canonical": "oklch(80.0% 0.123 2)",
+        "tonalRamp": [
+          "#1c010a",
+          "#411424",
+          "#6b2d42",
+          "#984862",
+          "#c36884",
+          "#e393a9",
+          "#ffc1d1",
+          "#fee8ed"
+        ]
+      },
+      "tone-sky": {
+        "role": "tertiary",
+        "displayName": "Person tone, sky",
+        "canonical": "oklch(83.7% 0.092 238)",
+        "tonalRamp": [
+          "#000d18",
+          "#052a3e",
+          "#1b4a65",
+          "#336d8f",
+          "#5191b9",
+          "#80b5d8",
+          "#afdbf8",
+          "#e0f1fd"
+        ]
+      },
+      "tone-mint": {
+        "role": "tertiary",
+        "displayName": "Person tone, mint",
+        "canonical": "oklch(85.5% 0.114 156)",
+        "tonalRamp": [
+          "#001004",
+          "#022f19",
+          "#125231",
+          "#29774d",
+          "#499d6d",
+          "#7cc095",
+          "#ace4c0",
+          "#cdfcdd"
+        ]
+      },
+      "tone-peach": {
+        "role": "tertiary",
+        "displayName": "Person tone, peach",
+        "canonical": "oklch(81.3% 0.130 60)",
+        "tonalRamp": [
+          "#170600",
+          "#3c1d00",
+          "#683700",
+          "#95530a",
+          "#bf752e",
+          "#df9e67",
+          "#ffc89b",
+          "#feeadb"
+        ]
+      },
+      "tone-lilac": {
+        "role": "tertiary",
+        "displayName": "Person tone, lilac",
+        "canonical": "oklch(82.2% 0.110 304)",
+        "tonalRamp": [
+          "#10051b",
+          "#2d1d40",
+          "#4f3968",
+          "#725793",
+          "#9778bd",
+          "#baa0dc",
+          "#dec9fc",
+          "#f2ebfd"
+        ]
+      },
+      "tone-white": {
+        "role": "tertiary",
+        "displayName": "Person tone, white",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d4d4d4",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "\"Secret Santa\" on the landing poster, sized from the viewport; min(15.2vw, 38svh) from 1024px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The one heading of a screen; steps down beside a form."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "A person's name as the event: the Santa revealed, the shuffle, whose turn it is."
+      },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "Four two-digit tabular numbers with the unit beneath."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The prompt on the closed card and the loading line."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Secret Santa\" at the top of a room, \"Santa\" in the loud colour."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one or two sentences under a headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "One line under a field, at 85% opacity."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "What a person types."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase label of a button."
+      },
+      "button-sm": {
+        "displayName": "Button, small",
+        "purpose": "Label of a small button."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase label above a form field."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "A person's name on their tag, as typed."
+      },
+      "marquee": {
+        "displayName": "Marquee",
+        "purpose": "The running band on the landing screen."
+      }
+    },
+    "shadows": [
+      {
+        "name": "field-halo",
+        "value": "0 0 0 4px var(--yellow)",
+        "purpose": "Not a shadow: a second outline around a focused field. Red (var(--red)) on a yellow screen. The system has no drop shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Colour changes, the landing slide (0.5s) and confetti."
+      },
+      {
+        "name": "ease-back",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+        "purpose": "Overshoot for button hover and field focus, 0.25s."
+      },
+      {
+        "name": "ease-veil",
+        "value": "cubic-bezier(0.76, 0, 0.24, 1)",
+        "purpose": "The veil dropping (0.55s) and lifting on first load (0.7s after 0.15s)."
+      },
+      {
+        "name": "tone-change",
+        "value": "background-color 0.6s, color 0.6s",
+        "purpose": "A screen crossing from one tone to the next."
+      },
+      {
+        "name": "spring-pop",
+        "value": "spring(stiffness 380, damping 18)",
+        "purpose": "Name tags, the card flip, the lobby count, each reveal turn."
+      },
+      {
+        "name": "spring-letter",
+        "value": "spring(stiffness 320, damping 17), 0.05s stagger",
+        "purpose": "Poster letters dropping in; hover jump uses stiffness 500, damping 12."
+      },
+      {
+        "name": "spring-sticker",
+        "value": "spring(stiffness 240, damping 16)",
+        "purpose": "Stickers popping in and spinning a full turn on tap; drag bounce uses stiffness 260, damping 14."
+      },
+      {
+        "name": "spring-screen",
+        "value": "spring(stiffness 210, damping 22)",
+        "purpose": "Room screens replacing each other: in from 70px below at -1.5deg, out 50px up at 1.5deg."
+      },
+      {
+        "name": "spring-slam",
+        "value": "spring(stiffness 300, damping 15)",
+        "purpose": "The Santa's name landing from 320% scale when a gift opens."
+      },
+      {
+        "name": "bob",
+        "value": "3.2s ease-in-out infinite alternate",
+        "purpose": "Idle sticker motion: -5px to 6px, -2deg to 2.5deg."
+      },
+      {
+        "name": "rattle",
+        "value": "2.2s ease-in-out infinite",
+        "purpose": "A gift waiting to be pressed: still, then a shake of up to 7deg."
+      },
+      {
+        "name": "marquee",
+        "value": "28s linear infinite",
+        "purpose": "The running band."
+      },
+      {
+        "name": "fall",
+        "value": "9s to 19s linear infinite",
+        "purpose": "Each snow dot, with its own sideways drift."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "borders": [
+      {
+        "name": "ink-outline",
+        "value": "3px solid var(--ink)",
+        "purpose": "Every button, field, name tag and card. The plain button uses currentColor."
+      },
+      {
+        "name": "focus-ring",
+        "value": "4px solid var(--ink), offset 3px",
+        "purpose": "Global keyboard focus ring. Fields replace it with the halo."
+      }
+    ],
+    "illustration": {
+      "set": "Microsoft Fluent Emoji, Color style",
+      "license": "MIT",
+      "path": "public/stickers",
+      "credits": "public/stickers/CREDITS.md",
+      "stickers": [
+        "santa",
+        "tree",
+        "gift",
+        "snowman",
+        "deer",
+        "bell",
+        "star",
+        "snowflake",
+        "candy",
+        "sled",
+        "popper",
+        "socks",
+        "cookie",
+        "gloves",
+        "ribbon",
+        "letter"
+      ]
+    },
+    "tones": {
+      "red": {
+        "bg": "red",
+        "fg": "cream",
+        "loud": "yellow"
+      },
+      "green": {
+        "bg": "green",
+        "fg": "cream",
+        "loud": "yellow"
+      },
+      "cream": {
+        "bg": "cream",
+        "fg": "ink",
+        "loud": "red"
+      },
+      "yellow": {
+        "bg": "yellow",
+        "fg": "ink",
+        "loud": "red"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The default action: a yellow outlined pill that grows and leans on hover.",
+      "html": "<button class=\"ds-cta\">Start a room</button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 1.9rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--yellow, #ffc933); color: var(--ink, #1c1410); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 85%; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cta:hover:not(:disabled) { scale: 1.05; rotate: -2deg; } .ds-cta:active:not(:disabled) { scale: 0.95; rotate: 0deg; } .ds-cta:focus-visible { outline: 4px solid var(--ink, #1c1410); outline-offset: 3px; } .ds-cta:disabled { opacity: 0.45; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-cta { transition: none; } }"
+    },
+    {
+      "name": "Red Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "Santa Red face with a cream label; the draw button on the cream lobby.",
+      "html": "<button class=\"ds-cta ds-cta-red\">Draw names</button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 1.9rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--yellow, #ffc933); color: var(--ink, #1c1410); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 85%; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cta:hover:not(:disabled) { scale: 1.05; rotate: -2deg; } .ds-cta:active:not(:disabled) { scale: 0.95; rotate: 0deg; } .ds-cta:focus-visible { outline: 4px solid var(--ink, #1c1410); outline-offset: 3px; } .ds-cta:disabled { opacity: 0.45; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-cta { transition: none; } } .ds-cta-red { background: var(--red, #ee2b24); color: var(--cream, #fff4de); }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Ink face with a cream label; the full-width submit at the bottom of the form.",
+      "html": "<button class=\"ds-cta ds-cta-ink\">Make the room</button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 1.9rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--yellow, #ffc933); color: var(--ink, #1c1410); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 85%; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cta:hover:not(:disabled) { scale: 1.05; rotate: -2deg; } .ds-cta:active:not(:disabled) { scale: 0.95; rotate: 0deg; } .ds-cta:focus-visible { outline: 4px solid var(--ink, #1c1410); outline-offset: 3px; } .ds-cta:disabled { opacity: 0.45; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-cta { transition: none; } } .ds-cta-ink { background: var(--ink, #1c1410); color: var(--cream, #fff4de); width: 100%; }"
+    },
+    {
+      "name": "Plain Button, small",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "No face; label and border take the screen's text colour. Back and Hide, at the small size.",
+      "html": "<div class=\"ds-plain-wrap\"><button class=\"ds-cta ds-cta-plain ds-cta-sm\">Back</button></div>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.75rem; padding: 0.5rem 1.9rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--yellow, #ffc933); color: var(--ink, #1c1410); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 85%; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cta:hover:not(:disabled) { scale: 1.05; rotate: -2deg; } .ds-cta:active:not(:disabled) { scale: 0.95; rotate: 0deg; } .ds-cta:focus-visible { outline: 4px solid var(--ink, #1c1410); outline-offset: 3px; } .ds-cta:disabled { opacity: 0.45; cursor: not-allowed; } @media (prefers-reduced-motion: reduce) { .ds-cta { transition: none; } } .ds-plain-wrap { background: var(--green, #0a7d4d); color: var(--cream, #fff4de); padding: 1.25rem; } .ds-cta-plain { background: transparent; color: inherit; border-color: currentColor; } .ds-cta-sm { min-height: 2.9rem; padding: 0.3rem 1.2rem; font-size: 0.95rem; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A cream outlined field with its label above and a note below; leans and gains a yellow halo on focus.",
+      "html": "<div class=\"ds-field-wrap\"><label class=\"ds-field-label\" for=\"ds-phone\">Phone</label><input id=\"ds-phone\" class=\"ds-field\" type=\"tel\" placeholder=\"98765 43210\"><p class=\"ds-field-note\">Only your Santa sees your address and phone.</p></div>",
+      "css": ".ds-field-wrap { background: var(--green, #0a7d4d); color: var(--cream, #fff4de); padding: 1.25rem; font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: block; margin-bottom: 0.4rem; font-weight: 800; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; } .ds-field { width: 100%; box-sizing: border-box; border: 3px solid var(--ink, #1c1410); border-radius: 1.1rem; background: var(--cream, #fff4de); color: var(--ink, #1c1410); padding: 0.85rem 1.1rem; font: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.35; transition: rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-field:focus-visible { outline: none; rotate: -0.6deg; box-shadow: 0 0 0 4px var(--yellow, #ffc933); } .ds-field-note { margin: 0.4rem 0 0; font-size: 0.95rem; font-weight: 500; opacity: 0.85; } @media (prefers-reduced-motion: reduce) { .ds-field { transition: none; } }"
+    },
+    {
+      "name": "Problem Chip",
+      "kind": "custom",
+      "refersTo": "problem",
+      "description": "Says what went wrong in one sentence: ink block, yellow text.",
+      "html": "<p class=\"ds-problem\" role=\"alert\">Add your full address, with city and PIN code.</p>",
+      "css": ".ds-problem { display: inline-block; margin: 0; background: var(--ink, #1c1410); color: var(--yellow, #ffc933); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 1.0625rem; padding: 0.5rem 0.9rem; border-radius: 0.8rem; }"
+    },
+    {
+      "name": "Name Tags",
+      "kind": "chip",
+      "refersTo": "name-tag",
+      "description": "One outlined pill per person, filled with their tone, resting a few degrees off straight.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\" style=\"--ds-tone:#ffc933;rotate:-2.5deg\">Asha <span>host</span></li><li class=\"ds-tag\" style=\"--ds-tone:#ff9bb8;rotate:2.5deg\">Kabir</li><li class=\"ds-tag\" style=\"--ds-tone:#8fd3ff;rotate:-2.5deg\">Meera <span>you</span></li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; margin: 0; padding: 1.25rem; background: var(--cream, #fff4de); } .ds-tag { display: inline-flex; align-items: center; gap: 0.45rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--ds-tone, #ffc933); color: var(--ink, #1c1410); padding: 0.4rem 1.05rem; font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 85%; font-size: 1.15rem; line-height: 1.2; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1); } .ds-tag:hover { scale: 1.08; rotate: 0deg !important; } .ds-tag span { font-size: 0.875rem; font-weight: 600; font-stretch: 100%; opacity: 0.7; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The one container: the cream outlined card that hides, then shows, who you got.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-name\">Kabir</p><p class=\"ds-card-line\">14 Lake Road, Pune 411001</p><button class=\"ds-card-btn\">Copy address</button></div>",
+      "css": ".ds-card { max-width: 26rem; border: 3px solid var(--ink, #1c1410); border-radius: 1.6rem; background: var(--cream, #fff4de); color: var(--ink, #1c1410); padding: 1.5rem; rotate: -1.5deg; font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; } .ds-card-name { margin: 0; color: var(--red, #ee2b24); font-size: clamp(3rem, 9vw, 5rem); font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.02em; } .ds-card-line { margin: 1rem 0 1.25rem; font-size: 1.125rem; font-weight: 600; } .ds-card-btn { min-height: 2.9rem; padding: 0.3rem 1.2rem; border: 3px solid var(--ink, #1c1410); border-radius: 999px; background: var(--yellow, #ffc933); color: var(--ink, #1c1410); font: inherit; font-weight: 800; font-stretch: 85%; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.01em; cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1); } .ds-card-btn:hover { scale: 1.05; rotate: -2deg; } .ds-card-btn:active { scale: 0.95; rotate: 0deg; } .ds-card-btn:focus-visible { outline: 4px solid var(--ink, #1c1410); outline-offset: 3px; }"
+    },
+    {
+      "name": "Poster Headline",
+      "kind": "custom",
+      "refersTo": "screen-red",
+      "description": "A screen in one tone with its headline in the poster setting and one loud word. Letters jump on hover.",
+      "html": "<div class=\"ds-screen\"><h1 class=\"ds-poster\"><span>S</span><span>e</span><span>c</span><span>r</span><span>e</span><span>t</span> <span class=\"ds-loud\">Santa</span></h1></div>",
+      "css": ".ds-screen { background: var(--red, #ee2b24); color: var(--cream, #fff4de); padding: 1.25rem; overflow: hidden; } .ds-poster { margin: 0; font-size: clamp(3.5rem, 11vw, 9.5rem); font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.02em; } .ds-poster span { display: inline-block; transition: translate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), rotate 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.2s; } .ds-poster span:not(.ds-loud):hover { translate: 0 -9%; rotate: -7deg; color: var(--yellow, #ffc933); } .ds-loud { color: var(--yellow, #ffc933); }"
+    },
+    {
+      "name": "Marquee",
+      "kind": "nav",
+      "refersTo": "marquee",
+      "description": "The ink band of running words across the top of the landing screen.",
+      "html": "<div class=\"ds-marquee\" aria-hidden=\"true\"><div><span>Ho ho ho · Draw names · Send gifts · Guess who · Open on the 25th · </span><span>Ho ho ho · Draw names · Send gifts · Guess who · Open on the 25th · </span><span>Ho ho ho · Draw names · Send gifts · Guess who · Open on the 25th · </span><span>Ho ho ho · Draw names · Send gifts · Guess who · Open on the 25th · </span></div></div>",
+      "css": ".ds-marquee { overflow: hidden; background: var(--ink, #1c1410); color: var(--cream, #fff4de); white-space: nowrap; font-family: var(--font-poster, 'Bricolage Grotesque'), ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; padding: 0.55rem 0; } .ds-marquee > div { display: inline-flex; animation: ds-marquee 28s linear infinite; } .ds-marquee span { white-space: pre; } @keyframes ds-marquee { to { translate: -50% 0; } } @media (prefers-reduced-motion: reduce) { .ds-marquee > div { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Poster You Can Play With",
+    "overview": "Every screen is a printed Christmas poster: one flat colour from edge to edge, a few words in enormous, heavy, narrow capitals, and colour illustrations stuck on top like stickers. Nothing is dark, nothing is glass, nothing is 3D. The page is loud on purpose, and almost everything on it moves or answers a touch: the letters of the title drop in one by one and jump under the pointer, the stickers bob on their own and can be grabbed, thrown and spun, buttons tilt, name tags pop in at an angle, and the whole poster changes colour as the room moves from one step to the next.\n\nThe system is small. Five colours (red, green, yellow, cream and a warm near-black ink), one typeface (Bricolage Grotesque, using its width axis), one stroke (3px of ink around anything you can press or type in), and one set of illustrations (Microsoft Fluent Emoji, \"Color\" style). Screens differ by which colour fills them, not by layout tricks. Copy is a handful of plain words per screen, set big enough to be the design.\n\nThis file records the shipped build after the user replaced the previous direction outright with: \"Bold illustrated poster: no 3D, huge, loud, colourful type and flat illustration that animates everywhere\". The earlier dark 3D night scene (glass pane, serif headings, one-question form) no longer ships and none of it is carried here. The direction contract in `.impeccable/surfaces/src-app-page-tsx.md` is older still (a pine-green room hosted by a 3D Santa face) and is stale. Wherever either differs from the code, the code is what is written here.",
+    "keyCharacteristics": [
+      "One full-bleed flat colour per screen; the colour changes with the step, over 0.6s, without a page load.",
+      "Headlines in 800-weight, 75%-width uppercase capitals with 0.84 line height, sized to fill the screen.",
+      "One word per headline in the screen's loud colour.",
+      "A 3px ink outline on every control, field, name tag and card. No shadows and no gradients.",
+      "Fluent Emoji colour stickers that bob, and can be dragged, thrown and spun.",
+      "Spring motion with a visible tilt: things arrive rotated and settle a degree or two off straight.",
+      "A plain form with every field visible, labels above, one button at the bottom."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour Per Screen Rule",
+        "body": "A screen is one flat colour edge to edge, chosen from red, green, cream or yellow by setting its tone. There are no panels, bands or sections in a second background colour; the only things with their own fill are controls, fields, tags, the card, the marquee and the problem chip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tone Decides Rule",
+        "body": "A screen's tone sets three things together: ground, text and loud. Red and green take cream text and a yellow loud word. Cream and yellow take ink text and a red loud word. Do not pick text or accent colours separately from the tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Loud Word Rule",
+        "body": "The loud colour is for display lettering only: one word or one name inside a poster-set line, or a letter under the pointer. It is never used for sentences, labels or small text.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Bricolage Grotesque is the only typeface. Contrast comes from its width and weight, never from a second font, and there is no italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Poster Setting Rule",
+        "body": "Display lettering is always the full recipe together: weight 800, 75% width, uppercase, line-height 0.84, tracking -0.02em. Do not use part of it (wide heavy capitals, or condensed lowercase) for a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Few Big Words Rule",
+        "body": "A headline is two to four words and is sized so it is the largest thing on the screen. If the words need to be smaller than about 3rem on a phone to fit, there are too many words.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Letters Rule",
+        "body": "Lettering is one solid colour. No outline, shadow or gradient on text.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Nothing casts a shadow, soft or hard. Lift is shown by scale and tilt while something is hovered or dragged, and it goes away when released.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each screen one flat colour from red, green, cream or yellow by its tone, and let the tone choose the text and loud colours.",
+      "Do set headings in the full poster recipe (800, 75% width, uppercase, 0.84 line height) and size them to dominate the screen.",
+      "Do colour one word or one name per headline with the loud colour.",
+      "Do outline every button, field, tag and card with 3px of ink.",
+      "Do keep forms plain: all fields visible, label above each, one full-width button below, one problem chip for errors.",
+      "Do use only the Fluent Emoji \"Color\" stickers in `public/stickers` for pictures, sized large, tilted, and bobbing or rattling.",
+      "Do make things arrive on springs, rotated, and leave them resting a degree or two off straight.",
+      "Do let people play: stickers drag, throw and spin; letters jump; tags and buttons lean.",
+      "Do write a few plain words per screen and let their size do the work.",
+      "Do give every moving part a still state under reduced motion."
+    ],
+    "donts": [
+      "Don't bring back anything from the earlier directions: no dark or night ground, no 3D scene, no glass or blur, no serif.",
+      "Don't add shadows, glows or gradients, on surfaces or on lettering.",
+      "Don't split a screen into bands or panels of a second background colour.",
+      "Don't add a second typeface, or use part of the poster recipe on its own.",
+      "Don't use the loud colour for sentences, labels or any small text.",
+      "Don't add more container styles; the cream card is the only one, and it does not nest.",
+      "Don't break the form into steps or hide fields behind a sequence.",
+      "Don't mix in another illustration style.",
+      "Don't use hairlines or dividers; separate with space, colour and the ink outline.",
+      "Don't make any step wait on, or depend on, an animation."
+    ]
+  }
+}
