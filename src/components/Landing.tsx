@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createRoom, hasSeenRoom, lastRoom, myRooms, saveIdentity } from "@/lib/client";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createRoom, hasSeenRoom, lastRoom, roomExists, saveIdentity } from "@/lib/client";
 import { CurtainLink, useCurtain } from "./Curtain";
 import { Marquee, Snow } from "./Decor";
 import DetailsForm from "./DetailsForm";
@@ -14,16 +14,53 @@ const slide = { duration: 0.5, ease: [0.16, 1, 0.3, 1] } as const;
 
 const never = () => () => undefined;
 
+/** Takes a room code, or a whole room link pasted in, and checks the room is there. */
+function JoinByCode({ onFound }: { onFound: (roomId: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const typed = String(new FormData(event.currentTarget).get("code") ?? "").trim().toLowerCase();
+    const code = typed.split(/[/?#]/).filter(Boolean).pop() ?? "";
+    if (!/^[a-z0-9]{8}$/.test(code)) return setError("A room code is 8 letters and numbers.");
+    setBusy(true);
+    setError(null);
+    if (await roomExists(code).catch(() => false)) return onFound(code);
+    setError("No room with that code. Check it with your host.");
+    setBusy(false);
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className="flex w-full flex-col gap-4" onChange={() => error && setError(null)}>
+      <div>
+        <label className="field-label" htmlFor="code">
+          Room code
+        </label>
+        <input id="code" name="code" className="field tabular uppercase" maxLength={120} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="AB12CD34" />
+      </div>
+      {error && (
+        <p role="alert" className="problem self-start">
+          {error}
+        </p>
+      )}
+      <button type="submit" className="cta cta-ink w-full" disabled={busy}>
+        {busy ? "Finding it…" : "Find the room"}
+      </button>
+    </form>
+  );
+}
+
 /** Screen one is the poster you can play with. Screen two is the form. */
 export default function Landing() {
-  const [starting, setStarting] = useState(false);
+  const [mode, setMode] = useState<"poster" | "start" | "join">("poster");
+  const starting = mode !== "poster";
+  const setStarting = (on: boolean) => setMode(on ? "start" : "poster");
   const stage = useRef<HTMLDivElement>(null);
   const go = useCurtain();
   const router = useRouter();
   // Read after the page loads: the server has no idea which room this browser was in.
   const room = useSyncExternalStore(never, lastRoom, () => null);
-  const roomList = useSyncExternalStore(never, myRooms, () => "[]");
-  const rooms = useMemo(() => JSON.parse(roomList) as { id: string; label: string }[], [roomList]);
   const wantsNew = useSyncExternalStore(never, () => hasSeenRoom() || window.location.search.includes("new"), () => true);
 
   // Opening the site drops you into your room. Coming home from a room, or "/?new", stays home.
@@ -52,10 +89,13 @@ export default function Landing() {
                 Back
               </button>
               <h1 className="poster mt-4 text-[clamp(3.25rem,9vw,8rem)]">
-                Start <br className="max-lg:hidden" />a <span className="loud">room</span>
+                {mode === "join" ? "Join" : "Start"} <br className="max-lg:hidden" />a <span className="loud">room</span>
               </h1>
-              <p className="mt-4 max-w-[22rem] text-xl font-semibold max-lg:hidden">You host. Everyone else joins with your link.</p>
+              <p className="mt-4 max-w-[22rem] text-xl font-semibold max-lg:hidden">
+                {mode === "join" ? "The host has the code. It is the last part of the room link." : "You host. Everyone else joins with your link."}
+              </p>
             </div>
+            {mode === "join" ? <JoinByCode onFound={(id) => go(`/r/${id}`)} /> : (
             <DetailsForm
               withRoom
               submitLabel="Make the room"
@@ -73,6 +113,7 @@ export default function Landing() {
                 go(`/r/${roomId}`);
               }}
             />
+            )}
           </motion.main>
         ) : (
           <motion.main
@@ -105,18 +146,13 @@ export default function Landing() {
                 <button type="button" className="cta" onClick={() => setStarting(true)}>
                   Start a room
                 </button>
-                {rooms.length === 0 && <span className="text-lg font-bold">Psst: grab the stickers. Throw them.</span>}
+                <button type="button" className="cta cta-plain" onClick={() => setMode("join")}>
+                  Join a room
+                </button>
               </div>
-              {rooms.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="field-label mb-0 mr-1">Your rooms</span>
-                  {rooms.slice(0, 4).map((r) => (
-                    <CurtainLink key={r.id} href={`/r/${r.id}`} className="tag text-base">
-                      {r.label}
-                    </CurtainLink>
-                  ))}
-                </div>
-              )}
+              <CurtainLink href="/rooms" className="self-start text-lg font-bold underline">
+                Explore your rooms
+              </CurtainLink>
             </div>
           </motion.main>
         )}

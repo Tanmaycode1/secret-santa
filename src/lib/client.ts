@@ -120,6 +120,37 @@ export function signIn(roomId: string, phone: string) {
   });
 }
 
+export interface FoundRoom extends Identity {
+  roomId: string;
+  host: string;
+  isHost: boolean;
+  people: number;
+  revealAt: string;
+  status: RoomView["status"];
+}
+
+/** Looks up every room a phone number is in and signs this browser in to each. */
+export async function findMyRooms(phone: string) {
+  const { rooms } = await request<{ rooms: FoundRoom[] }>("/api/my-rooms", { method: "POST", body: JSON.stringify({ phone }) });
+  try {
+    const labels = readLabels();
+    // Oldest first, so the newest room ends up as the one the site reopens.
+    for (const room of [...rooms].reverse()) {
+      saveIdentity(room.roomId, { memberId: room.memberId, token: room.token });
+      labels[room.roomId] = room.isHost ? "Your room" : `${room.host}'s room`;
+    }
+    localStorage.setItem(LABELS, JSON.stringify(labels));
+  } catch {
+    // Without storage the list still shows; opening a room will ask for the number again.
+  }
+  return rooms;
+}
+
+export async function roomExists(roomId: string) {
+  const res = await fetch(`/api/rooms/${roomId}`, { cache: "no-store" });
+  return res.ok;
+}
+
 const POLL_MS = 2000;
 
 export function useRoom(roomId: string) {

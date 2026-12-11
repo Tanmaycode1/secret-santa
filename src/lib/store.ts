@@ -10,6 +10,9 @@ export interface Store {
   setMeta(meta: RoomMeta): Promise<void>;
   getMembers(id: string): Promise<Member[]>;
   addMember(id: string, member: Member): Promise<void>;
+  /** Remembers that this phone number is in this room, so its owner can find all their rooms later. */
+  indexPhone(phone: string, id: string): Promise<void>;
+  roomsByPhone(phone: string): Promise<string[]>;
 }
 
 // Rooms hold home addresses, so they are not kept forever.
@@ -17,6 +20,7 @@ const ROOM_TTL_SECONDS = 60 * 60 * 24 * 120;
 
 const metaKey = (id: string) => `room:${id}`;
 const membersKey = (id: string) => `room:${id}:members`;
+const phoneKey = (phone: string) => `phone:${phone}`;
 
 function redisStore(redis: Redis): Store {
   return {
@@ -39,6 +43,13 @@ function redisStore(redis: Redis): Store {
     },
     async addMember(id, member) {
       await redis.hset(membersKey(id), { [member.id]: member });
+    },
+    async indexPhone(phone, id) {
+      await redis.sadd(phoneKey(phone), id);
+      await redis.expire(phoneKey(phone), ROOM_TTL_SECONDS);
+    },
+    async roomsByPhone(phone) {
+      return redis.smembers(phoneKey(phone));
     },
   };
 }
@@ -92,6 +103,16 @@ const fileStore: Store = {
     withFile((data) => {
       if (data[id]) data[id].members[member.id] = member;
     }, true),
+  // The local file is small enough to search, so it keeps no index.
+  indexPhone: async () => undefined,
+  roomsByPhone: (phone) =>
+    withFile(
+      (data) =>
+        Object.values(data)
+          .filter((room) => Object.values(room.members).some((m) => m.phone.replace(/\D/g, "").slice(-10) === phone))
+          .map((room) => room.meta.id),
+      false,
+    ),
 };
 
 export class StoreNotConfiguredError extends Error {}

@@ -142,7 +142,7 @@ export default function Room({ roomId }: { roomId: string }) {
 
   if (room && !band) {
     const day = new Date(room.revealAt).toLocaleDateString(undefined, { day: "numeric", month: "long" });
-    band = [`Budget ${room.budget}`, `Gifts open ${day}`, `${room.members.length} in the room`, "Keep it secret"];
+    band = [`Code ${room.id}`, `Budget ${room.budget}`, `Gifts open ${day}`, `${room.members.length} in the room`, "Keep it secret"];
   }
   const showSteps = step >= 0 && key !== "join";
   const stickers = STICKERS[key === "missing" || key === "closed" ? "lost" : key] ?? [];

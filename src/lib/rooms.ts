@@ -46,6 +46,7 @@ async function admit(store: Store, roomId: string, member: Member) {
   const token = newToken();
   member.extraTokenHashes = [...(member.extraTokenHashes ?? []), hashToken(token)].slice(-MAX_EXTRA_BROWSERS);
   await store.addMember(roomId, member);
+  await store.indexPhone(phoneKey(member.phone), roomId);
   return { roomId, memberId: member.id, token };
 }
 
@@ -92,7 +93,10 @@ export async function createRoom(input: Partial<PersonInput> & { budget?: string
       opened: false,
       createdAt: Date.now(),
     };
-    if (await store.createRoom(meta, member)) return { roomId: meta.id, memberId: member.id, token };
+    if (await store.createRoom(meta, member)) {
+      await store.indexPhone(phoneKey(member.phone), meta.id);
+      return { roomId: meta.id, memberId: member.id, token };
+    }
   }
   throw new RoomError("Could not create a room. Try again.", 500);
 }
@@ -115,6 +119,7 @@ export async function joinRoom(id: string, input: Partial<PersonInput>) {
   if (members.length >= MAX_MEMBERS) throw new RoomError("This room is full.", 409);
   const { member, token } = newMember(person);
   await store.addMember(id, member);
+  await store.indexPhone(phoneKey(member.phone), id);
   return { roomId: id, memberId: member.id, token };
 }
 
@@ -125,6 +130,34 @@ export async function signIn(id: string, phone: unknown) {
   const member = members.find((m) => phoneKey(m.phone) === phoneKey(digits));
   if (!member) throw new RoomError("Nobody in this room joined with that number.", 404);
   return admit(store, id, member);
+}
+
+/** Every room this phone number is in, each with a way in for the browser that asked. */
+export async function roomsForPhone(phone: unknown) {
+  const digits = String(phone ?? "").replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) throw new RoomError("Enter the phone number you joined with.");
+  const store = getStore();
+  const ids = await store.roomsByPhone(phoneKey(digits));
+  const found = await Promise.all(
+    ids.map(async (id) => {
+      const meta = await store.getMeta(id);
+      if (!meta) return null;
+      const members = await store.getMembers(id);
+      const member = members.find((m) => phoneKey(m.phone) === phoneKey(digits));
+      if (!member) return null;
+      const host = members.find((m) => m.id === meta.hostId);
+      return {
+        ...(await admit(store, id, member)),
+        host: host?.name ?? "A friend",
+        isHost: member.id === meta.hostId,
+        people: members.length,
+        revealAt: meta.revealAt,
+        status: meta.status,
+        createdAt: meta.createdAt,
+      };
+    }),
+  );
+  return found.filter((room) => room !== null).sort((a, b) => b.createdAt - a.createdAt);
 }
 
 function shuffle<T>(items: T[]): T[] {
