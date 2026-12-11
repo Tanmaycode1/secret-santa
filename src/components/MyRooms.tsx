@@ -30,7 +30,7 @@ function toCard(room: FoundRoom): Card {
   return {
     id: room.roomId,
     title: room.isHost ? "Your room" : `${room.host}'s room`,
-    detail: `${room.people} people · opens ${day} · ${STATUS[room.status]}`,
+    detail: `${room.people} ${room.people === 1 ? "person" : "people"} · opens ${day} · ${STATUS[room.status]}`,
   };
 }
 

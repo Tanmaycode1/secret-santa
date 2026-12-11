@@ -73,7 +73,7 @@ export default function Landing() {
     <div ref={stage} className="screen flex h-svh flex-col" data-tone={starting ? "green" : "red"}>
       <Snow />
       <Marquee />
-      {starting && <Sticker bounds={stage} name="santa" tilt={-10} className="bottom-[5%] left-[9%] w-[24vmin] max-lg:hidden" />}
+      {starting && <Sticker bounds={stage} name="santa" tilt={-10} className={`w-[24vmin] max-lg:hidden ${mode === "join" ? "bottom-[8%] right-[14%]" : "bottom-[5%] left-[9%]"}`} />}
       <AnimatePresence mode="wait" initial={false}>
         {starting ? (
           <motion.main
