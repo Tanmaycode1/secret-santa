@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createRoom, lastRoom, saveIdentity } from "@/lib/client";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createRoom, lastRoom, myRooms, saveIdentity } from "@/lib/client";
 import { CurtainLink, useCurtain } from "./Curtain";
 import { Marquee, Snow } from "./Decor";
 import DetailsForm from "./DetailsForm";
@@ -22,6 +22,8 @@ export default function Landing() {
   const router = useRouter();
   // Read after the page loads: the server has no idea which room this browser was in.
   const room = useSyncExternalStore(never, lastRoom, () => null);
+  const roomList = useSyncExternalStore(never, myRooms, () => "[]");
+  const rooms = useMemo(() => JSON.parse(roomList) as { id: string; label: string }[], [roomList]);
   const wantsNew = useSyncExternalStore(never, () => window.location.search.includes("new"), () => true);
 
   // Coming back to the site drops you into your room. "/?new" is the way out, to start another.
@@ -103,14 +105,18 @@ export default function Landing() {
                 <button type="button" className="cta" onClick={() => setStarting(true)}>
                   Start a room
                 </button>
-                {room ? (
-                  <CurtainLink href={`/r/${room}`} className="cta cta-plain">
-                    Back to my room
-                  </CurtainLink>
-                ) : (
-                  <span className="text-lg font-bold">Psst: grab the stickers. Throw them.</span>
-                )}
+                {rooms.length === 0 && <span className="text-lg font-bold">Psst: grab the stickers. Throw them.</span>}
               </div>
+              {rooms.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="field-label mb-0 mr-1">Your rooms</span>
+                  {rooms.slice(0, 4).map((r) => (
+                    <CurtainLink key={r.id} href={`/r/${r.id}`} className="tag text-base">
+                      {r.label}
+                    </CurtainLink>
+                  ))}
+                </div>
+              )}
             </div>
           </motion.main>
         )}

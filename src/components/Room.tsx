@@ -156,11 +156,16 @@ export default function Room({ roomId }: { roomId: string }) {
       ))}
       {/* Room is kept at the bottom of a phone screen for the stickers. */}
       <main className={`relative z-20 mx-auto w-full max-w-[76rem] flex-1 px-5 pt-5 sm:px-10 ${stickers.length ? "pb-[40vmin] lg:pb-14" : "pb-14"}`}>
-        <CurtainLink href="/?new" className="poster inline-block text-2xl">
-          Secret <span className="loud">Santa</span>
-        </CurtainLink>
+        <div className="flex items-center justify-between gap-4">
+          <CurtainLink href="/?new" className="poster inline-block text-2xl">
+            Secret <span className="loud">Santa</span>
+          </CurtainLink>
+          <CurtainLink href="/?new" className="cta cta-plain cta-sm">
+            Home
+          </CurtainLink>
+        </div>
         {room && error && (
-          <p role="status" className="problem ml-4 text-sm">
+          <p role="status" className="problem mt-3 text-sm">
             {error}
           </p>
         )}

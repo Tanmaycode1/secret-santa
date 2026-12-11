@@ -20,6 +20,44 @@ export function lastRoom() {
   }
 }
 
+const LABELS = "secret-santa:room-names";
+
+function readLabels(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(LABELS) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+/** Every room this browser is signed in to, newest visit first, as a JSON list of `{ id, label }`. */
+export function myRooms() {
+  try {
+    const labels = readLabels();
+    const last = localStorage.getItem(LAST_ROOM);
+    const ids = Object.keys(localStorage)
+      .map((k) => /^secret-santa:([a-z0-9]{8})$/.exec(k)?.[1])
+      .filter((id): id is string => Boolean(id))
+      .sort((a, b) => Number(b === last) - Number(a === last) || a.localeCompare(b));
+    return JSON.stringify(ids.map((id) => ({ id, label: labels[id] ?? "Your room" })));
+  } catch {
+    return "[]";
+  }
+}
+
+function nameRoom(room: RoomView) {
+  if (!room.me) return;
+  const host = room.members.find((m) => m.isHost);
+  const label = host?.id === room.me.id ? "Your room" : `${host?.name ?? "A friend"}'s room`;
+  try {
+    if (localStorage.getItem(LAST_ROOM) !== room.id) localStorage.setItem(LAST_ROOM, room.id);
+    const labels = readLabels();
+    if (labels[room.id] !== label) localStorage.setItem(LABELS, JSON.stringify({ ...labels, [room.id]: label }));
+  } catch {
+    // The list of rooms is a convenience; the room itself still works.
+  }
+}
+
 function forgetRoom(roomId: string) {
   try {
     localStorage.removeItem(key(roomId));
@@ -102,6 +140,7 @@ export function useRoom(roomId: string) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setRoom(data as RoomView);
+      nameRoom(data as RoomView);
       setError(null);
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Can't reach the room. Retrying.");
