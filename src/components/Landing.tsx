@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createRoom, lastRoom, myRooms, saveIdentity } from "@/lib/client";
+import { createRoom, hasSeenRoom, lastRoom, myRooms, saveIdentity } from "@/lib/client";
 import { CurtainLink, useCurtain } from "./Curtain";
 import { Marquee, Snow } from "./Decor";
 import DetailsForm from "./DetailsForm";
@@ -24,9 +24,9 @@ export default function Landing() {
   const room = useSyncExternalStore(never, lastRoom, () => null);
   const roomList = useSyncExternalStore(never, myRooms, () => "[]");
   const rooms = useMemo(() => JSON.parse(roomList) as { id: string; label: string }[], [roomList]);
-  const wantsNew = useSyncExternalStore(never, () => window.location.search.includes("new"), () => true);
+  const wantsNew = useSyncExternalStore(never, () => hasSeenRoom() || window.location.search.includes("new"), () => true);
 
-  // Coming back to the site drops you into your room. "/?new" is the way out, to start another.
+  // Opening the site drops you into your room. Coming home from a room, or "/?new", stays home.
   useEffect(() => {
     if (room && !wantsNew) router.replace(`/r/${room}`);
   }, [room, wantsNew, router]);

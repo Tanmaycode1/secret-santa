@@ -20,6 +20,10 @@ export function lastRoom() {
   }
 }
 
+// Set once a room has been on screen since the page loaded. After that, going home means home.
+let roomSeen = false;
+export const hasSeenRoom = () => roomSeen;
+
 const LABELS = "secret-santa:room-names";
 
 function readLabels(): Record<string, string> {
@@ -148,6 +152,7 @@ export function useRoom(roomId: string) {
   }, [roomId]);
 
   useEffect(() => {
+    roomSeen = true;
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     let loaded = false;
